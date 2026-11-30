@@ -29,9 +29,9 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // First screen shown when the app opens
-        if (savedInstanceState == null) {
+        /*if (savedInstanceState == null) {
             showScreen(new CurrentMedicationFragment(), false);
-        }
+        }*/
     }
 
     /**
