@@ -20,5 +20,8 @@ public class MedicationCalendar extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        // Back arrow returns to the Medication Info screen
+        findViewById(R.id.imageView).setOnClickListener(v -> finish());
     }
 }

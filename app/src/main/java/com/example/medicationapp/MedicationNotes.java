@@ -20,5 +20,10 @@ public class MedicationNotes extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        // Back arrow returns to the Medication Info screen
+        findViewById(R.id.imageView).setOnClickListener(v -> finish());
+        // To load this medication's notes, read its id with:
+        //   getIntent().getIntExtra(MainActivity.EXTRA_MEDICATION_ID, -1)
     }
 }
