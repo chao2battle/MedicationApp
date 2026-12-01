@@ -14,6 +14,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.room.Room;
 
 import com.example.medicationapp.database.Medication;
 import com.example.medicationapp.database.MedicationDao;
@@ -55,6 +56,13 @@ public class MainActivity extends AppCompatActivity {
     private Button pastButton;
     private boolean showingCurrent = true;
 
+    static MedicationDatabase medDB;
+
+    static List<Medication> current;
+    static List<Medication> past;
+
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -72,6 +80,19 @@ public class MainActivity extends AppCompatActivity {
         // Bottom tabs switch between the Current and Past medication lists
         currentButton.setOnClickListener(v -> showTab(true));
         pastButton.setOnClickListener(v -> showTab(false));
+
+        medDB = Room.databaseBuilder(getApplicationContext(), MedicationDatabase.class, "MedDatabase")
+                .allowMainThreadQueries()
+                .fallbackToDestructiveMigration(true)
+                .build();
+
+        List<Medication> meds = medDB.medicationDao().getAllMedications();
+        /*LocalDate today = LocalDate.now();
+        for(Medication med : meds) {
+            LocalDate
+        }*/
+
+        current = meds;
 
         setUpTestShortcut();
 
@@ -133,8 +154,9 @@ public class MainActivity extends AppCompatActivity {
                 if (all.isEmpty()) {
                     Medication test = new Medication();
                     test.medicationName = "Test Medication";
-                    test.medicationDose = "10mg";
+                    test.medicationDose = 10;
                     test.medicationAmount = 5;
+                    test.medicationUnit = "mg";
                     test.refillNotificationDays = 7;
                     test.startDate = LocalDate.now().toString();
                     test.isActive = true;

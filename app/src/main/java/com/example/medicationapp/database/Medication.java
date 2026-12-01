@@ -11,8 +11,9 @@ public class Medication
     public int id;
 
     public String medicationName;
-    public String medicationDose;
+    public int medicationDose;
     public int medicationAmount;
+    public String medicationUnit;
     public int refillNotificationDays;
 
     public boolean dailyReminder;

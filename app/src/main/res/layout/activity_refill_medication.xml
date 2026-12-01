@@ -125,7 +125,7 @@
 
     <EditText
         android:id="@+id/editTextNumber"
-        android:layout_width="248dp"
+        android:layout_width="wrap_content"
         android:layout_height="48dp"
         android:ems="10"
         android:hint="Dosage Amount"
@@ -181,5 +181,15 @@
         app:layout_constraintBottom_toBottomOf="@+id/toolbar2"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/toolbar2" />
+
+    <TextView
+        android:id="@+id/refillUnit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Units"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toBottomOf="@+id/editTextNumber"
+        app:layout_constraintStart_toEndOf="@+id/editTextNumber" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -3,6 +3,7 @@ package com.example.medicationapp;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -30,6 +31,7 @@ public class RefillMedication extends AppCompatActivity {
 
     private EditText nameInput;
     private EditText doseInput;
+    private TextView units;
     private EditText amountInput;
     private EditText notificationDaysInput;
     private Button nextButton;
@@ -50,6 +52,7 @@ public class RefillMedication extends AppCompatActivity {
 
         nameInput = findViewById(R.id.editTextText);
         doseInput = findViewById(R.id.editTextNumber);
+        units = findViewById(R.id.refillUnit);
         amountInput = findViewById(R.id.editTextNumber2);
         notificationDaysInput = findViewById(R.id.editTextNumber3);
         nextButton = findViewById(R.id.button2);
@@ -85,7 +88,9 @@ public class RefillMedication extends AppCompatActivity {
                     return;
                 }
                 nameInput.setText(medication.medicationName);
-                doseInput.setText(medication.medicationDose);
+                String doseText = "" + medication.medicationDose;
+                doseInput.setText(doseText);
+                units.setText(medication.medicationUnit);
                 amountInput.setHint("Amount to add (" + medication.medicationAmount + " left)");
                 notificationDaysInput.setText(String.valueOf(medication.refillNotificationDays));
                 nextButton.setEnabled(true);

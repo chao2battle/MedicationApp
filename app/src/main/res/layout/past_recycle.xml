@@ -18,7 +18,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/medStart"
+        android:id="@+id/medDose"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
@@ -28,14 +28,14 @@
         app:layout_constraintTop_toBottomOf="@+id/medName" />
 
     <TextView
-        android:id="@+id/medEnd"
+        android:id="@+id/medAmount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="Date Ended:"
         android:textSize="24sp"
-        app:layout_constraintStart_toStartOf="@+id/medStart"
-        app:layout_constraintTop_toBottomOf="@+id/medStart" />
+        app:layout_constraintStart_toStartOf="@+id/medDose"
+        app:layout_constraintTop_toBottomOf="@+id/medDose" />
 
     <ImageButton
         android:id="@+id/imageButton"

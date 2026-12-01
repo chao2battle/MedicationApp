@@ -78,15 +78,27 @@
 
     <EditText
         android:id="@+id/medicationDoseInput"
-        android:layout_width="200dp"
+        android:layout_width="160dp"
         android:layout_height="wrap_content"
         android:hint="Enter Dose"
-        android:inputType="text"
+        android:inputType="number"
         android:textSize="18sp"
         app:layout_constraintStart_toStartOf="@+id/nameLabel"
         app:layout_constraintTop_toBottomOf="@+id/doseLabel" />
 
     <!-- Amount -->
+
+    <EditText
+        android:id="@+id/medicationUnitInput"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:hint="Unit"
+        android:inputType="number"
+        android:textSize="18sp"
+        app:layout_constraintStart_toEndOf="@+id/medicationDoseInput"
+        app:layout_constraintTop_toTopOf="@+id/medicationDoseInput" />
+
     <TextView
         android:id="@+id/amountLabel"
         android:layout_width="wrap_content"

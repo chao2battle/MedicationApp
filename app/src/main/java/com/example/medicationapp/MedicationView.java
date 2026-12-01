@@ -55,7 +55,6 @@ public class MedicationView extends AppCompatActivity {
         findViewById(R.id.backButton).setOnClickListener(v -> finish());
 
         // Each button opens its screen for this same medication
-        findViewById(R.id.calendarButton).setOnClickListener(v -> openForMedication(MedicationCalendar.class));
         findViewById(R.id.notesButton).setOnClickListener(v -> openForMedication(MedicationNotes.class));
         findViewById(R.id.refillButton).setOnClickListener(v -> openForMedication(RefillMedication.class));
     }
