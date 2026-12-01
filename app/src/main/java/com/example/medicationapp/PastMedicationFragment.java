@@ -24,18 +24,13 @@ public class PastMedicationFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-        // Three-dot menus show Delete only (placeholder)
-        int[] moreButtons = {R.id.btnMore1, R.id.btnMore2, R.id.btnMore3};
-        for (int id : moreButtons) {
-            view.findViewById(id).setOnClickListener(this::showDeleteMenu);
-        }
-
-        // Bottom tab: switch to Current
-        view.findViewById(R.id.tabCurrent).setOnClickListener(v ->
-                ((MainActivity) requireActivity()).showScreen(new CurrentMedicationFragment(), false));
+        // Current/Past tab switching now lives in MainActivity (currentButton/pastButton).
+        // The old fixed rows (btnMore1..3, tabCurrent) were removed from the layout in the
+        // RecyclerView update, so their click wiring was removed here too.
     }
 
+    /** Delete row menu, kept for the RecyclerView adapter's three-dot button. */
+    @SuppressWarnings("unused")
     private void showDeleteMenu(View anchor) {
         PopupMenu menu = new PopupMenu(requireContext(), anchor);
         menu.getMenu().add("Delete");
