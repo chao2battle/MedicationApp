@@ -77,15 +77,21 @@ public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.Me
             {
                 if (item.getTitle().equals("Edit"))
                 {
-                    /*Toast.makeText(context,
-                            "Edit - coming soon",
-                            Toast.LENGTH_SHORT).show();*/
+                    //essentially just pass the entire medication in parts
                     Intent intent = new Intent(context, EditMedicationActivity.class);
                     intent.putExtra("name", medication.medicationName);
                     intent.putExtra("dose", medication.medicationDose);
                     intent.putExtra("amount", medication.medicationAmount);
                     intent.putExtra("unit", medication.medicationUnit);
                     intent.putExtra("refill", medication.refillNotificationDays);
+                    intent.putExtra("reminder", medication.dailyReminder);
+                    intent.putExtra("hour", medication.reminderHour);
+                    intent.putExtra("minute", medication.reminderMinute);
+                    intent.putExtra("ampm", medication.reminderAmPm);
+                    intent.putExtra("local", medication.useLocalTimeZone);
+                    intent.putExtra("prescription", medication.prescription);
+                    intent.putExtra("pharmacy", medication.pharmacy);
+                    intent.putExtra("id", medication.id);
                     context.startActivity(intent);
                 }
                 else if (item.getTitle().equals("Delete"))

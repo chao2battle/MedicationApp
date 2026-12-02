@@ -86,13 +86,21 @@ public class EditMedicationActivity extends AppCompatActivity
             }
 
             // Pass medication information to Activity 2
-            Intent intent = new Intent(EditMedicationActivity.this, AddMedicationActivity2.class);
+            Intent intent = new Intent(EditMedicationActivity.this, EditMedicationActivity2.class);
 
             intent.putExtra("medicationName", name);
             intent.putExtra("medicationDose", dose);
             intent.putExtra("medicationUnit", unit);
             intent.putExtra("medicationAmount", amount);
             intent.putExtra("refillNotificationDays", refillDays);
+            intent.putExtra("reminder", b.getBoolean("reminder"));
+            intent.putExtra("hour", b.getString("hour"));
+            intent.putExtra("minute", b.getString("minute"));
+            intent.putExtra("ampm", b.getString("ampm"));
+            intent.putExtra("local", b.getBoolean("local"));
+            intent.putExtra("prescription", b.getString("prescription"));
+            intent.putExtra("pharmacy", b.getString("pharmacy"));
+            intent.putExtra("id", b.getInt("id"));
 
             startActivity(intent);
         });

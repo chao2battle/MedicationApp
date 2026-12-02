@@ -22,7 +22,7 @@ public class EditMedicationActivity2 extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_add_medication2);
+        setContentView(R.layout.activity_edit_medication2);
 
         // AM/PM Spinner
         Spinner amPmSpinner = findViewById(R.id.amPmSpinner);
@@ -39,16 +39,29 @@ public class EditMedicationActivity2 extends AppCompatActivity
 
         amPmSpinner.setAdapter(adapter);
 
+        String choice = getIntent().getStringExtra("ampm");
+        if(choice.equals(amPmOptions[0])) {
+            amPmSpinner.setSelection(0);
+        } else {
+            amPmSpinner.setSelection(1);
+        }
+
         // Get Activity 2 inputs
         CheckBox dailyReminder = findViewById(R.id.dailyReminderCheckbox);
+        dailyReminder.setChecked(getIntent().getBooleanExtra("reminder", false));
 
         EditText hourInput = findViewById(R.id.hourInput);
         EditText minuteInput = findViewById(R.id.minuteInput);
+        hourInput.setText(getIntent().getIntExtra("hour", 12) + "");
+        minuteInput.setText(getIntent().getIntExtra("minute", 30) + "");
 
         CheckBox localTimeZone = findViewById(R.id.localTimeZoneCheckbox);
+        localTimeZone.setChecked(getIntent().getBooleanExtra("local", true));
 
         EditText prescriptionInput = findViewById(R.id.prescriptionInput);
         EditText pharmacyInput = findViewById(R.id.pharmacyInput);
+        prescriptionInput.setText(getIntent().getStringExtra("prescription"));
+        pharmacyInput.setText(getIntent().getStringExtra("pharmacy"));
 
         // Previous button
         findViewById(R.id.previousButton).setOnClickListener(v ->
@@ -121,8 +134,12 @@ public class EditMedicationActivity2 extends AppCompatActivity
                 }
             }
 
+
             // Create medication
+            Bundle c = getIntent().getExtras();
             Medication medication = new Medication();
+
+            medication.id = c.getInt("id");
 
             medication.medicationName = name;
             medication.medicationDose = dose;
@@ -155,8 +172,7 @@ public class EditMedicationActivity2 extends AppCompatActivity
                 {
                     MedicationDatabase db =
                             MedicationDatabase.getDatabase(getApplicationContext());
-
-                    db.medicationDao().insertMedication(medication);
+                    db.medicationDao().updateMedication(medication);
 
                     runOnUiThread(() ->
                     {
