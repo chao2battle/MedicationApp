@@ -11,6 +11,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import android.widget.TextView;
+import com.example.medicationapp.database.Medication;
+import com.example.medicationapp.database.MedicationDatabase;
+
 /**
  * Medication Info screen (layout: activity_medication_view).
  *
@@ -60,9 +64,38 @@ public class MedicationView extends AppCompatActivity {
         findViewById(R.id.refillButton).setOnClickListener(v -> openForMedication(RefillMedication.class));
     }
 
+    @Override
+    protected void onResume()
+    {
+        super.onResume();
+        loadMedicationDetails();
+    }
     private void openForMedication(Class<?> screen) {
         Intent intent = new Intent(this, screen);
         intent.putExtra(MainActivity.EXTRA_MEDICATION_ID, medicationId);
         startActivity(intent);
+    }
+
+    private void loadMedicationDetails()
+    {
+        new Thread(() ->
+        {
+            MedicationDatabase db = MedicationDatabase.getDatabase(this);
+            Medication medication = db.medicationDao().getMedicationById(medicationId);
+
+            runOnUiThread(() ->
+            {
+                if (medication != null)
+                {
+                    ((TextView) findViewById(R.id.title)).setText(medication.medicationName);
+                    ((TextView) findViewById(R.id.medicationNameValue)).setText(medication.medicationName);
+                    ((TextView) findViewById(R.id.doseValue)).setText(medication.medicationDose);
+                    ((TextView) findViewById(R.id.amountValue)).setText(String.valueOf(medication.medicationAmount));
+                    ((TextView) findViewById(R.id.startDateInput)).setText(medication.startDate);
+                    ((TextView) findViewById(R.id.pharmacyLink)).setText(medication.pharmacy);
+                }
+            });
+
+        }).start();
     }
 }
