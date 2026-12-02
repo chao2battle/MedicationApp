@@ -42,151 +42,170 @@
         app:layout_constraintBottom_toBottomOf="@+id/title" />
 
     <!-- Daily Reminder -->
-    <CheckBox
-        android:id="@+id/dailyReminderCheckbox"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Daily Reminder"
-        android:textSize="24sp"
-        android:checked="true"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="16dp"
+    <ScrollView
+        android:id="@+id/EditFormScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomToolbar"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <CheckBox
+                android:id="@+id/dailyReminderCheckbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                android:checked="true"
+                android:text="Daily Reminder"
+                android:textSize="24sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+
+            <TextView
+                android:id="@+id/timeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="8dp"
+                android:text="Time"
+                android:textColor="@android:color/black"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/dailyReminderCheckbox" />
+
+            <EditText
+                android:id="@+id/hourInput"
+                android:layout_width="60dp"
+                android:layout_height="45dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:hint="00"
+                android:inputType="number"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/timeLabel" />
+
+            <EditText
+                android:id="@+id/minuteInput"
+                android:layout_width="60dp"
+                android:layout_height="45dp"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:hint="00"
+                android:inputType="number"
+                android:textSize="18sp"
+                app:layout_constraintStart_toEndOf="@+id/hourInput"
+                app:layout_constraintTop_toTopOf="@+id/hourInput" />
+
+            <Spinner
+                android:id="@+id/amPmSpinner"
+                android:layout_width="75dp"
+                android:layout_height="45dp"
+                android:layout_marginStart="8dp"
+                app:layout_constraintStart_toEndOf="@+id/minuteInput"
+                app:layout_constraintTop_toTopOf="@+id/hourInput" />
+
+            <CheckBox
+                android:id="@+id/localTimeZoneCheckbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"
+                android:checked="true"
+                android:text="Use Local Time Zone"
+                android:textSize="24sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/hourInput" />
+
+            <View
+                android:id="@+id/divider"
+                android:layout_width="0dp"
+                android:layout_height="2dp"
+                android:layout_marginTop="16dp"
+                android:background="@android:color/black"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/localTimeZoneCheckbox" />
+
+            <TextView
+                android:id="@+id/prescriptionPharmacyLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                android:text="Prescription/Pharmacy:"
+                android:textColor="@android:color/black"
+                android:textSize="28sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/divider" />
+
+            <TextView
+                android:id="@+id/prescriptionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="12dp"
+                android:text="Prescription:"
+                android:textColor="@android:color/black"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/prescriptionPharmacyLabel" />
+
+            <EditText
+                android:id="@+id/prescriptionInput"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:gravity="start|top"
+                android:hint="Enter Prescription"
+                android:inputType="textMultiLine"
+                android:padding="10dp"
+                android:textSize="16sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/prescriptionLabel" />
+
+            <TextView
+                android:id="@+id/pharmacyLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="12dp"
+                android:text="Pharmacy:"
+                android:textColor="@android:color/black"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/prescriptionInput" />
+
+            <EditText
+                android:id="@+id/pharmacyInput"
+                android:layout_width="220dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:hint="Pharmacy Name"
+                android:inputType="textCapWords"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/pharmacyLabel" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
 
     <!-- Time -->
-    <TextView
-        android:id="@+id/timeLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Time"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:textColor="@android:color/black"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="8dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/dailyReminderCheckbox" />
-
-    <EditText
-        android:id="@+id/hourInput"
-        android:layout_width="60dp"
-        android:layout_height="45dp"
-        android:hint="00"
-        android:inputType="number"
-        android:gravity="center"
-        android:textSize="18sp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="8dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/timeLabel" />
-
-    <EditText
-        android:id="@+id/minuteInput"
-        android:layout_width="60dp"
-        android:layout_height="45dp"
-        android:hint="00"
-        android:inputType="number"
-        android:gravity="center"
-        android:textSize="18sp"
-        android:layout_marginStart="8dp"
-        app:layout_constraintStart_toEndOf="@+id/hourInput"
-        app:layout_constraintTop_toTopOf="@+id/hourInput" />
-
-    <Spinner
-        android:id="@+id/amPmSpinner"
-        android:layout_width="75dp"
-        android:layout_height="45dp"
-        android:layout_marginStart="8dp"
-        app:layout_constraintStart_toEndOf="@+id/minuteInput"
-        app:layout_constraintTop_toTopOf="@+id/hourInput" />
 
     <!-- Local Time Zone -->
-    <CheckBox
-        android:id="@+id/localTimeZoneCheckbox"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Use Local Time Zone"
-        android:textSize="24sp"
-        android:checked="true"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="24dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/hourInput" />
 
     <!-- Divider -->
-    <View
-        android:id="@+id/divider"
-        android:layout_width="0dp"
-        android:layout_height="2dp"
-        android:background="@android:color/black"
-        android:layout_marginTop="16dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/localTimeZoneCheckbox" />
 
     <!-- Prescription / Pharmacy -->
-    <TextView
-        android:id="@+id/prescriptionPharmacyLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Prescription/Pharmacy:"
-        android:textSize="28sp"
-        android:textColor="@android:color/black"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="16dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/divider" />
-
-    <TextView
-        android:id="@+id/prescriptionLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Prescription:"
-        android:textSize="16sp"
-        android:textColor="@android:color/black"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="12dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/prescriptionPharmacyLabel" />
-
-    <EditText
-        android:id="@+id/prescriptionInput"
-        android:layout_width="0dp"
-        android:layout_height="90dp"
-        android:hint="Enter Prescription"
-        android:gravity="start|top"
-        android:inputType="textMultiLine"
-        android:padding="10dp"
-        android:textSize="16sp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/prescriptionLabel" />
-
-    <TextView
-        android:id="@+id/pharmacyLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Pharmacy:"
-        android:textSize="16sp"
-        android:textColor="@android:color/black"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="12dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/prescriptionInput" />
-
-    <EditText
-        android:id="@+id/pharmacyInput"
-        android:layout_width="220dp"
-        android:layout_height="wrap_content"
-        android:hint="Pharmacy Name"
-        android:inputType="textCapWords"
-        android:textSize="16sp"
-        android:layout_marginStart="24dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/pharmacyLabel" />
 
     <!-- Bottom Navigation -->
     <androidx.appcompat.widget.Toolbar
