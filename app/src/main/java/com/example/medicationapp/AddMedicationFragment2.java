@@ -1,3 +1,4 @@
+
 package com.example.medicationapp;
 
 import android.os.Bundle;
@@ -74,8 +75,7 @@ public class AddMedicationFragment2 extends Fragment
             }
 
             String name = bundle.getString("medicationName");
-            int dose = bundle.getInt("medicationDose");
-            String unit = bundle.getString("medicationUnit");
+            String dose = bundle.getString("medicationDose");
             int amount = bundle.getInt("medicationAmount");
             int refillDays = bundle.getInt("refillNotificationDays");
 
@@ -137,13 +137,8 @@ public class AddMedicationFragment2 extends Fragment
             // Create medication
             Medication medication = new Medication();
 
-            // Set medication dates and status
-            medication.startDate = LocalDate.now().toString();
-            medication.endDate = null;
-
             medication.medicationName = name;
             medication.medicationDose = dose;
-            medication.medicationUnit = unit;
             medication.medicationAmount = amount;
             medication.refillNotificationDays = refillDays;
 
@@ -159,6 +154,11 @@ public class AddMedicationFragment2 extends Fragment
 
             medication.pharmacy =
                     pharmacyInput.getText().toString().trim();
+
+            // Set medication dates and status
+            medication.startDate = LocalDate.now().toString();
+            medication.endDate = null;
+            medication.isActive = true;
 
             MainActivity activity = (MainActivity) requireActivity();
 
@@ -178,6 +178,7 @@ public class AddMedicationFragment2 extends Fragment
                                 "Medication saved!",
                                 Toast.LENGTH_SHORT).show();
 
+                        // Return to the original medication list
                         activity.getSupportFragmentManager()
                                 .popBackStack(null,
                                         FragmentManager.POP_BACK_STACK_INCLUSIVE);
@@ -194,5 +195,4 @@ public class AddMedicationFragment2 extends Fragment
         });
     }
 }
-
 

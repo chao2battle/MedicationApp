@@ -25,6 +25,9 @@ public class Medication
     public String prescription;
     public String pharmacy;
 
+    @ColumnInfo(name = "notes")
+    public String notes;
+
 
     public String startDate;
 

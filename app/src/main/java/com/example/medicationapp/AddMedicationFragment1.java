@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -29,102 +30,81 @@ public class AddMedicationFragment1 extends Fragment
     {
         super.onViewCreated(view, savedInstanceState);
 
+        EditText nameInput =
+                view.findViewById(R.id.medicationNameInput);
+
+        EditText doseInput =
+                view.findViewById(R.id.medicationDoseInput);
+
+        EditText amountInput =
+                view.findViewById(R.id.medicationAmountInput);
+
+        EditText refillInput =
+                view.findViewById(R.id.refillNotificationInput);
+
         // Back button
         view.findViewById(R.id.backButton).setOnClickListener(v ->
-                ((MainActivity) requireActivity())
-                        .showScreen(new CurrentMedicationFragment(), false));
+                requireActivity().getSupportFragmentManager().popBackStack());
 
         // Next button
         view.findViewById(R.id.nextButton).setOnClickListener(v ->
         {
-            // Get information from the input fields
-            EditText nameInput =
-                    view.findViewById(R.id.medicationNameInput);
-
-            EditText doseInput =
-                    view.findViewById(R.id.medicationDoseInput);
-
-            EditText unitInput =
-                    view.findViewById(R.id.medicationUnitInput);
-
-            EditText amountInput =
-                    view.findViewById(R.id.medicationAmountInput);
-
-            EditText refillInput =
-                    view.findViewById(R.id.refillNotificationInput);
-
             String name = nameInput.getText().toString().trim();
             String dose = doseInput.getText().toString().trim();
-            String unit = unitInput.getText().toString().trim();
-            String amount = amountInput.getText().toString().trim();
-            String refill = refillInput.getText().toString().trim();
+            String amountText = amountInput.getText().toString().trim();
+            String refillText = refillInput.getText().toString().trim();
 
-            // Validate required fields
-            if (name.isEmpty())
+            if (name.isEmpty() || dose.isEmpty() || amountText.isEmpty())
             {
-                nameInput.setError("Enter medication name");
+                Toast.makeText(requireContext(),
+                        "Please fill in all required fields",
+                        Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            if (dose.isEmpty())
-            {
-                doseInput.setError("Enter medication dose");
-                return;
-            }
-
-            if(unit.isEmpty())
-            {
-                unitInput.setError("Enter units");
-                return;
-            }
-
-            if (amount.isEmpty())
-            {
-                amountInput.setError("Enter medication amount");
-                return;
-            }
-
-            // Validate numeric fields
-            int medicationDose;
-            int medicationAmount;
-            int refillDays;
+            int amount;
+            int refillDays = 7;
 
             try
             {
-                medicationDose = Integer.parseInt(dose);
-                medicationAmount = Integer.parseInt(amount);
-                refillDays = refill.isEmpty() ? 7 :
-                        Integer.parseInt(refill);
+                amount = Integer.parseInt(amountText);
 
-                if (medicationAmount <= 0 || refillDays < 0)
+                if (!refillText.isEmpty())
                 {
-                    amountInput.setError("Enter a valid amount");
+                    refillDays = Integer.parseInt(refillText);
+                }
+
+                if (amount <= 0 || refillDays < 0)
+                {
+                    Toast.makeText(requireContext(),
+                            "Enter valid amounts",
+                            Toast.LENGTH_SHORT).show();
                     return;
                 }
             }
             catch (NumberFormatException e)
             {
-                amountInput.setError("Enter a valid number");
+                Toast.makeText(requireContext(),
+                        "Enter valid numbers",
+                        Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            // Transfer information to Page 2
+            // Pass medication information to the next fragment
             Bundle bundle = new Bundle();
 
             bundle.putString("medicationName", name);
-            bundle.putInt("medicationDose", medicationDose);
-            bundle.putString("medicationUnit", unit);
-            bundle.putInt("medicationAmount", medicationAmount);
+            bundle.putString("medicationDose", dose);
+            bundle.putInt("medicationAmount", amount);
             bundle.putInt("refillNotificationDays", refillDays);
 
-            // Open Page 2
             AddMedicationFragment2 fragment =
                     new AddMedicationFragment2();
 
             fragment.setArguments(bundle);
 
-            ((MainActivity) requireActivity())
-                    .showScreen(fragment, true);
+            // Navigate through MainActivity
+            ((MainActivity) requireActivity()).showScreen(fragment, true);
         });
     }
 }

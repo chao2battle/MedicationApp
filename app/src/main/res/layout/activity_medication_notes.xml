@@ -57,7 +57,6 @@
         android:layout_height="182dp"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:editable="false"
         android:ems="10"
         android:gravity="start|top"
         android:hint="Insert Notes Here"
