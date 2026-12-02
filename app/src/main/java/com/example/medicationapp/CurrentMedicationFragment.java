@@ -1,3 +1,4 @@
+
 package com.example.medicationapp;
 
 import android.os.Bundle;
@@ -13,63 +14,96 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Intent;
+
 import com.example.medicationapp.database.Medication;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.example.medicationapp.database.MedicationDatabase;
 
-/** Screen 1: list of current medications (UI only, no real data yet). */
-public class CurrentMedicationFragment extends Fragment {
+import java.util.List;
 
-    FloatingActionButton addItem;
+/** Screen 1: list of current medications. */
+public class CurrentMedicationFragment extends Fragment
+{
+    private RecyclerView medicationRecyclerView;
+    private MedicationAdapter medicationAdapter;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_current_medication, container, false);
-
-        RecyclerView currentMeds = view.findViewById(R.id.CurrentRecycleView);
-        currentMeds.setLayoutManager(new LinearLayoutManager(getContext()));
-        CurrentAdapter cAdapter = new CurrentAdapter(MainActivity.current);
-        currentMeds.setAdapter(cAdapter);
-
-        addItem = view.findViewById(R.id.AddMedication);
-        addItem.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Medication temp = new Medication();
-                temp.medicationName = "name";
-                temp.medicationDose = 10;
-                temp.medicationAmount = 100;
-                temp.medicationUnit = "mg";
-                MainActivity.medDB.medicationDao().insertMedication(temp);
-                MainActivity.current = MainActivity.medDB.medicationDao().getAllMedications();
-                cAdapter.updateList(MainActivity.current);
-            }
-        });
-
-        return view;
+                             @Nullable Bundle savedInstanceState)
+    {
+        return inflater.inflate(R.layout.fragment_current_medication, container, false);
     }
 
     @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState)
+    {
         super.onViewCreated(view, savedInstanceState);
-        // Current/Past tab switching now lives in MainActivity (currentButton/pastButton).
-        // The old fixed rows (btnMore1..3, rowAddMedication, tabPast) were removed from the
-        // layout in the RecyclerView update, so their click wiring was removed here too.
+
+        medicationRecyclerView = view.findViewById(R.id.CurrentRecycleView);
+        medicationRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+
+        // Add Medication
+        view.findViewById(R.id.AddMedication).setOnClickListener(v ->
+        {
+            Intent intent = new Intent(requireContext(), AddMedicationActivity.class);
+            startActivity(intent);
+        });
+
+        loadMedications();
+    }
+
+    private void loadMedications()
+    {
+        new Thread(() ->
+        {
+            MedicationDatabase db =
+                    MedicationDatabase.getDatabase(requireContext());
+
+            List<Medication> medications = db.medicationDao().getAllMedications();
+
+            // Only display current medications
+            medications.removeIf(medication -> !medication.isActive);
+
+            if (getActivity() != null)
+            {
+                requireActivity().runOnUiThread(() ->
+                {
+                    if (isAdded())
+                    {
+                        medicationAdapter = new MedicationAdapter(requireContext(), medications);
+                        medicationRecyclerView.setAdapter(medicationAdapter);
+                    }
+                });
+            }
+        }).start();
+    }
+
+    @Override
+    public void onResume()
+    {
+        super.onResume();
+
+        if (medicationRecyclerView != null)
+        {
+            loadMedications();
+        }
     }
 
     /** Edit/Delete row menu, kept for the RecyclerView adapter's three-dot button. */
     @SuppressWarnings("unused")
-    private void showEditDeleteMenu(View anchor) {
+    private void showEditDeleteMenu(View anchor)
+    {
         PopupMenu menu = new PopupMenu(requireContext(), anchor);
         menu.getMenu().add("Edit");
         menu.getMenu().add("Delete");
-        menu.setOnMenuItemClickListener(item -> {
+        menu.setOnMenuItemClickListener(item ->
+        {
             Toast.makeText(requireContext(), item.getTitle() + " - coming soon",
                     Toast.LENGTH_SHORT).show();
             return true;
         });
         menu.show();
     }
-
 }
+

@@ -94,7 +94,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:hint="Unit"
-        android:inputType="number"
+        android:inputType="text"
         android:textSize="18sp"
         app:layout_constraintStart_toEndOf="@+id/medicationDoseInput"
         app:layout_constraintTop_toTopOf="@+id/medicationDoseInput" />

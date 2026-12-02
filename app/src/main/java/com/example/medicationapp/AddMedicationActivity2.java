@@ -1,50 +1,36 @@
+
 package com.example.medicationapp;
 
 import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
+import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
 
 import com.example.medicationapp.database.Medication;
 import com.example.medicationapp.database.MedicationDatabase;
 
 import java.time.LocalDate;
 
-public class AddMedicationFragment2 extends Fragment
+public class AddMedicationActivity2 extends AppCompatActivity
 {
-    @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState)
+    protected void onCreate(Bundle savedInstanceState)
     {
-        return inflater.inflate(R.layout.activity_add_medication2,
-                container, false);
-    }
-
-    @Override
-    public void onViewCreated(@NonNull View view,
-                              @Nullable Bundle savedInstanceState)
-    {
-        super.onViewCreated(view, savedInstanceState);
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_add_medication2);
 
         // AM/PM Spinner
-        Spinner amPmSpinner = view.findViewById(R.id.amPmSpinner);
+        Spinner amPmSpinner = findViewById(R.id.amPmSpinner);
 
         String[] amPmOptions = {"AM", "PM"};
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                requireContext(),
+                this,
                 android.R.layout.simple_spinner_item,
                 amPmOptions);
 
@@ -53,46 +39,47 @@ public class AddMedicationFragment2 extends Fragment
 
         amPmSpinner.setAdapter(adapter);
 
-        // Back buttons
-        view.findViewById(R.id.backButton).setOnClickListener(v ->
-                requireActivity().getSupportFragmentManager().popBackStack());
+        // Get Activity 2 inputs
+        CheckBox dailyReminder = findViewById(R.id.dailyReminderCheckbox);
 
-        view.findViewById(R.id.previousButton).setOnClickListener(v ->
-                requireActivity().getSupportFragmentManager().popBackStack());
+        EditText hourInput = findViewById(R.id.hourInput);
+        EditText minuteInput = findViewById(R.id.minuteInput);
+
+        CheckBox localTimeZone = findViewById(R.id.localTimeZoneCheckbox);
+
+        EditText prescriptionInput = findViewById(R.id.prescriptionInput);
+        EditText pharmacyInput = findViewById(R.id.pharmacyInput);
+
+        // Previous button
+        findViewById(R.id.previousButton).setOnClickListener(v ->
+        {
+            finish();
+        });
+
+        // Back button
+        findViewById(R.id.backButton).setOnClickListener(v ->
+        {
+            finish();
+        });
 
         // Done button
-        view.findViewById(R.id.doneButton).setOnClickListener(v ->
+        findViewById(R.id.doneButton).setOnClickListener(v ->
         {
-            Bundle bundle = getArguments();
+            // Get medication information from Activity 1
+            String name = getIntent().getStringExtra("medicationName");
+            String unit = getIntent().getStringExtra("medicationUnit");
+            String doseText = getIntent().getStringExtra("medicationDose");
+            int dose = Integer.parseInt(doseText);
+            int amount = getIntent().getIntExtra("medicationAmount", 0);
+            int refillDays = getIntent().getIntExtra("refillNotificationDays", 7);
 
-            if (bundle == null)
+            if (name == null || dose <= 0 || amount <= 0)
             {
-                Toast.makeText(requireContext(),
+                Toast.makeText(this,
                         "Medication information is missing",
                         Toast.LENGTH_SHORT).show();
                 return;
             }
-
-            String name = bundle.getString("medicationName");
-            int dose = bundle.getInt("medicationDose");
-            String unit = bundle.getString("medicationUnit");
-            int amount = bundle.getInt("medicationAmount");
-            int refillDays = bundle.getInt("refillNotificationDays");
-
-            CheckBox dailyReminder =
-                    view.findViewById(R.id.dailyReminderCheckbox);
-
-            EditText hourInput = view.findViewById(R.id.hourInput);
-            EditText minuteInput = view.findViewById(R.id.minuteInput);
-
-            CheckBox localTimeZone =
-                    view.findViewById(R.id.localTimeZoneCheckbox);
-
-            EditText prescriptionInput =
-                    view.findViewById(R.id.prescriptionInput);
-
-            EditText pharmacyInput =
-                    view.findViewById(R.id.pharmacyInput);
 
             boolean reminderEnabled = dailyReminder.isChecked();
 
@@ -106,7 +93,7 @@ public class AddMedicationFragment2 extends Fragment
             {
                 if (hour.isEmpty() || minute.isEmpty())
                 {
-                    Toast.makeText(requireContext(),
+                    Toast.makeText(this,
                             "Enter a reminder time",
                             Toast.LENGTH_SHORT).show();
                     return;
@@ -119,7 +106,7 @@ public class AddMedicationFragment2 extends Fragment
 
                     if (h < 1 || h > 12 || m < 0 || m > 59)
                     {
-                        Toast.makeText(requireContext(),
+                        Toast.makeText(this,
                                 "Enter a valid reminder time",
                                 Toast.LENGTH_SHORT).show();
                         return;
@@ -127,7 +114,7 @@ public class AddMedicationFragment2 extends Fragment
                 }
                 catch (NumberFormatException e)
                 {
-                    Toast.makeText(requireContext(),
+                    Toast.makeText(this,
                             "Enter a valid reminder time",
                             Toast.LENGTH_SHORT).show();
                     return;
@@ -136,10 +123,6 @@ public class AddMedicationFragment2 extends Fragment
 
             // Create medication
             Medication medication = new Medication();
-
-            // Set medication dates and status
-            medication.startDate = LocalDate.now().toString();
-            medication.endDate = null;
 
             medication.medicationName = name;
             medication.medicationDose = dose;
@@ -160,7 +143,10 @@ public class AddMedicationFragment2 extends Fragment
             medication.pharmacy =
                     pharmacyInput.getText().toString().trim();
 
-            MainActivity activity = (MainActivity) requireActivity();
+            // Set medication dates and status
+            medication.startDate = LocalDate.now().toString();
+            medication.endDate = null;
+            medication.isActive = true;
 
             // Save medication to Room database
             new Thread(() ->
@@ -168,31 +154,34 @@ public class AddMedicationFragment2 extends Fragment
                 try
                 {
                     MedicationDatabase db =
-                            MedicationDatabase.getDatabase(activity);
+                            MedicationDatabase.getDatabase(getApplicationContext());
 
                     db.medicationDao().insertMedication(medication);
 
-                    activity.runOnUiThread(() ->
+                    runOnUiThread(() ->
                     {
-                        Toast.makeText(activity,
+                        Toast.makeText(this,
                                 "Medication saved!",
                                 Toast.LENGTH_SHORT).show();
 
-                        activity.getSupportFragmentManager()
-                                .popBackStack(null,
-                                        FragmentManager.POP_BACK_STACK_INCLUSIVE);
+                        // Close Activity 2 and return to MainActivity
+                        Intent intent = new Intent(AddMedicationActivity2.this, MainActivity.class);
+                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                        startActivity(intent);
+                        finish();
                     });
                 }
                 catch (Exception e)
                 {
-                    activity.runOnUiThread(() ->
-                            Toast.makeText(activity,
-                                    "Error saving medication: " + e.getMessage(),
-                                    Toast.LENGTH_LONG).show());
+                    runOnUiThread(() ->
+                    {
+                        Toast.makeText(this,
+                                "Error saving medication: " + e.getMessage(),
+                                Toast.LENGTH_LONG).show();
+                    });
                 }
             }).start();
         });
     }
 }
-
 
