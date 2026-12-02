@@ -38,7 +38,7 @@ public class PastMedicationFragment extends Fragment
         super.onViewCreated(view, savedInstanceState);
 
         medicationRecyclerView =
-                view.findViewById(R.id.pastMedicationRecyclerView);
+                view.findViewById(R.id.PastRecyclerView);
 
         medicationRecyclerView.setLayoutManager(
                 new LinearLayoutManager(requireContext()));

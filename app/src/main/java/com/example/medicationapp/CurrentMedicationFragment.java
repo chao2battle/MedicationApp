@@ -40,11 +40,11 @@ public class CurrentMedicationFragment extends Fragment
     {
         super.onViewCreated(view, savedInstanceState);
 
-        medicationRecyclerView = view.findViewById(R.id.currentMedicationRecyclerView);
+        medicationRecyclerView = view.findViewById(R.id.CurrentRecycleView);
         medicationRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         // Add Medication
-        view.findViewById(R.id.rowAddMedication).setOnClickListener(v ->
+        view.findViewById(R.id.AddMedication).setOnClickListener(v ->
         {
             Intent intent = new Intent(requireContext(), AddMedicationActivity.class);
             startActivity(intent);

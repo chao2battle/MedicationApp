@@ -16,6 +16,8 @@ public class AddMedicationActivity extends AppCompatActivity
 {
     private EditText medicationNameInput;
     private EditText medicationDoseInput;
+
+    private EditText medicationUnitInput;
     private EditText medicationAmountInput;
     private EditText refillNotificationInput;
 
@@ -27,6 +29,7 @@ public class AddMedicationActivity extends AppCompatActivity
         setContentView(R.layout.activity_add_medication1);
         medicationNameInput = findViewById(R.id.medicationNameInput);
         medicationDoseInput = findViewById(R.id.medicationDoseInput);
+        medicationUnitInput = findViewById(R.id.medicationUnitInput);
         medicationAmountInput = findViewById(R.id.medicationAmountInput);
         refillNotificationInput = findViewById(R.id.refillNotificationInput);
 
@@ -38,10 +41,11 @@ public class AddMedicationActivity extends AppCompatActivity
         {
             String name = medicationNameInput.getText().toString().trim();
             String dose = medicationDoseInput.getText().toString().trim();
+            String unit = medicationUnitInput.getText().toString().trim();
             String amountText = medicationAmountInput.getText().toString().trim();
             String refillText = refillNotificationInput.getText().toString().trim();
 
-            if (name.isEmpty() || dose.isEmpty() || amountText.isEmpty())
+            if (name.isEmpty() || dose.isEmpty() || amountText.isEmpty() || unit.isEmpty())
             {
                 Toast.makeText(AddMedicationActivity.this,
                         "Please fill in all required fields",
@@ -82,6 +86,7 @@ public class AddMedicationActivity extends AppCompatActivity
 
             intent.putExtra("medicationName", name);
             intent.putExtra("medicationDose", dose);
+            intent.putExtra("medicationUnit", unit);
             intent.putExtra("medicationAmount", amount);
             intent.putExtra("refillNotificationDays", refillDays);
 

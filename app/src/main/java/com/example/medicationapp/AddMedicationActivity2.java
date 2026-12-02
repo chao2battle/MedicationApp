@@ -67,11 +67,13 @@ public class AddMedicationActivity2 extends AppCompatActivity
         {
             // Get medication information from Activity 1
             String name = getIntent().getStringExtra("medicationName");
-            String dose = getIntent().getStringExtra("medicationDose");
+            String unit = getIntent().getStringExtra("medicationUnit");
+            String doseText = getIntent().getStringExtra("medicationDose");
+            int dose = Integer.parseInt(doseText);
             int amount = getIntent().getIntExtra("medicationAmount", 0);
             int refillDays = getIntent().getIntExtra("refillNotificationDays", 7);
 
-            if (name == null || dose == null || amount <= 0)
+            if (name == null || dose <= 0 || amount <= 0)
             {
                 Toast.makeText(this,
                         "Medication information is missing",
@@ -124,6 +126,7 @@ public class AddMedicationActivity2 extends AppCompatActivity
 
             medication.medicationName = name;
             medication.medicationDose = dose;
+            medication.medicationUnit = unit;
             medication.medicationAmount = amount;
             medication.refillNotificationDays = refillDays;
 
