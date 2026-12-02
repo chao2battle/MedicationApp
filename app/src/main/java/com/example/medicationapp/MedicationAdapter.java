@@ -46,7 +46,7 @@ public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.Me
         Medication medication = medicationList.get(position);
 
         holder.medicationName.setText(medication.medicationName);
-        holder.medicationDose.setText("Dose: " + medication.medicationDose);
+        holder.medicationDose.setText("Dose: " + medication.medicationDose +" "+medication.medicationUnit);
         holder.medicationAmount.setText("Amount: " + medication.medicationAmount);
 
         // Open medication information page

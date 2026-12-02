@@ -88,12 +88,11 @@ public class MedicationView extends AppCompatActivity {
                 {
                     ((TextView) findViewById(R.id.title)).setText(medication.medicationName);
                     ((TextView) findViewById(R.id.medicationNameValue)).setText(medication.medicationName);
-                    ((TextView) findViewById(R.id.doseValue)).setText(String.valueOf(medication.medicationDose));
-
-                    ((TextView) findViewById(R.id.amountValue)).setText(
-                            medication.medicationAmount + " " +
+                    ((TextView) findViewById(R.id.doseValue)).setText(
+                            medication.medicationDose + " " +
                                     (medication.medicationUnit == null ? "" : medication.medicationUnit)
                     );
+                    ((TextView) findViewById(R.id.amountValue)).setText(String.valueOf(medication.medicationAmount));
                     ((TextView) findViewById(R.id.startDateInput)).setText(medication.startDate);
                     ((TextView) findViewById(R.id.pharmacyLink)).setText(medication.pharmacy);
                 }
