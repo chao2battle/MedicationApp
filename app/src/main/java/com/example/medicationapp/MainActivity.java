@@ -93,6 +93,7 @@ public class MainActivity extends AppCompatActivity {
         }*/
 
         current = meds;
+        past = meds;
 
         setUpTestShortcut();
 
