@@ -3,6 +3,7 @@ package com.example.medicationapp;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.medicationapp.database.Medication;
 import com.example.medicationapp.database.MedicationDatabase;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.MedicationViewHolder>
@@ -46,8 +48,13 @@ public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.Me
         Medication medication = medicationList.get(position);
 
         holder.medicationName.setText(medication.medicationName);
-        holder.medicationDose.setText("Dose: " + medication.medicationDose +" "+medication.medicationUnit);
-        holder.medicationAmount.setText("Amount: " + medication.medicationAmount);
+        if(medication.isActive) {
+            holder.medicationDose.setText("Dose: " + medication.medicationDose +" "+medication.medicationUnit);
+            holder.medicationAmount.setText("Amount: " + medication.medicationAmount);
+        } else {
+            holder.medicationDose.setText("Date Started: " + medication.startDate);
+            holder.medicationAmount.setText("Date Ended: " + medication.endDate);
+        }
 
         // Open medication information page
         holder.medicationName.setOnClickListener(v ->
@@ -60,16 +67,21 @@ public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.Me
         {
             PopupMenu menu = new PopupMenu(context, holder.moreButton);
 
-            menu.getMenu().add("Edit");
+
+            if(medication.isActive) {
+                menu.getMenu().add("Edit");
+            }
             menu.getMenu().add("Delete");
 
             menu.setOnMenuItemClickListener(item ->
             {
                 if (item.getTitle().equals("Edit"))
                 {
-                    Toast.makeText(context,
+                    /*Toast.makeText(context,
                             "Edit - coming soon",
-                            Toast.LENGTH_SHORT).show();
+                            Toast.LENGTH_SHORT).show();*/
+                    Intent intent = new Intent(context, EditMedicationActivity.class);
+                    context.startActivity(intent);
                 }
                 else if (item.getTitle().equals("Delete"))
                 {
@@ -104,6 +116,7 @@ public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.Me
                         {
                             // Move an active medication to past medications
                             medication.isActive = false;
+                            medication.endDate = LocalDate.now().toString();
                             db.medicationDao().updateMedication(medication);
                         }
 
