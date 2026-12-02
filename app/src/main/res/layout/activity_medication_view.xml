@@ -2,13 +2,12 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/med_white">
 
-    <!-- Header -->
+
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
@@ -42,146 +41,7 @@
         app:layout_constraintTop_toTopOf="@id/toolbar"
         app:layout_constraintBottom_toBottomOf="@id/toolbar" />
 
-    <!-- Medication Information -->
-    <TextView
-        android:id="@+id/medicationNameLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Medication Name:"
-        android:textColor="@android:color/black"
-        android:textSize="24sp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="24dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar" />
 
-    <TextView
-        android:id="@+id/medicationNameValue"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="Medication name"
-        android:textColor="@android:color/black"
-        android:textSize="18sp"
-        app:layout_constraintStart_toStartOf="@id/medicationNameLabel"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/medicationNameLabel"
-        android:layout_marginEnd="24dp" />
-
-    <TextView
-        android:id="@+id/doseLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Dose:"
-        android:textColor="@android:color/black"
-        android:textSize="24sp"
-        android:layout_marginTop="16dp"
-        app:layout_constraintStart_toStartOf="@id/medicationNameLabel"
-        app:layout_constraintTop_toBottomOf="@id/medicationNameValue" />
-
-    <TextView
-        android:id="@+id/doseValue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:hint="Medication dose"
-        android:textColor="@android:color/black"
-        android:textSize="18sp"
-        app:layout_constraintStart_toStartOf="@id/doseLabel"
-        app:layout_constraintTop_toBottomOf="@id/doseLabel" />
-
-    <TextView
-        android:id="@+id/amountLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Amount:"
-        android:textColor="@android:color/black"
-        android:textSize="24sp"
-        android:layout_marginTop="16dp"
-        app:layout_constraintStart_toStartOf="@id/medicationNameLabel"
-        app:layout_constraintTop_toBottomOf="@id/doseValue" />
-
-    <TextView
-        android:id="@+id/amountValue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:hint="Remaining amount"
-        android:textColor="@android:color/black"
-        android:textSize="18sp"
-        app:layout_constraintStart_toStartOf="@id/amountLabel"
-        app:layout_constraintTop_toBottomOf="@id/amountLabel" />
-
-    <!-- Start Date -->
-    <TextView
-        android:id="@+id/startDateLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Date Started:"
-        android:textColor="@android:color/black"
-        android:textSize="24sp"
-        android:layout_marginTop="16dp"
-        app:layout_constraintStart_toStartOf="@id/medicationNameLabel"
-        app:layout_constraintTop_toBottomOf="@id/amountValue" />
-
-    <EditText
-        android:id="@+id/startDateInput"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:hint="MM/DD/YYYY"
-        android:inputType="date"
-        android:textSize="18sp"
-        app:layout_constraintStart_toStartOf="@id/startDateLabel"
-        app:layout_constraintTop_toBottomOf="@id/startDateLabel" />
-
-    <!-- Pharmacy -->
-    <TextView
-        android:id="@+id/pharmacyLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Pharmacy:"
-        android:textColor="@android:color/black"
-        android:textSize="24sp"
-        android:layout_marginTop="16dp"
-        app:layout_constraintStart_toStartOf="@id/medicationNameLabel"
-        app:layout_constraintTop_toBottomOf="@id/startDateInput" />
-
-    <TextView
-        android:id="@+id/pharmacyLink"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="Pharmacy link"
-        android:textColor="@color/med_blue"
-        android:textSize="18sp"
-        app:layout_constraintStart_toStartOf="@id/pharmacyLabel"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/pharmacyLabel"
-        android:layout_marginEnd="24dp" />
-
-    <!-- Screen Actions -->
-
-    <Button
-        android:id="@+id/notesButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:backgroundTint="@color/med_blue"
-        android:text="Notes"
-        android:textColor="@color/med_white"
-        android:textSize="16sp"
-        app:layout_constraintStart_toStartOf="@+id/medicationNameLabel"
-        app:layout_constraintTop_toBottomOf="@+id/pharmacyLink" />
-
-    <Button
-        android:id="@+id/refillButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:backgroundTint="@color/med_blue"
-        android:text="Refill"
-        android:textColor="@color/med_white"
-        android:textSize="16sp"
-        app:layout_constraintStart_toEndOf="@id/notesButton"
-        app:layout_constraintTop_toTopOf="@+id/notesButton" />
-
-    <!-- Bottom Navigation -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/bottomToolbar"
         android:layout_width="0dp"
@@ -191,4 +51,167 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <ScrollView
+        android:id="@+id/medicationInfoScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="vertical"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintBottom_toTopOf="@id/bottomToolbar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/medicationNameLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Medication Name:"
+                android:textColor="@android:color/black"
+                android:textSize="24sp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/medicationNameValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="Medication name"
+                android:textColor="@android:color/black"
+                android:textSize="18sp"
+                android:layout_marginEnd="24dp"
+                app:layout_constraintStart_toStartOf="@id/medicationNameLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/medicationNameLabel" />
+
+            <TextView
+                android:id="@+id/doseLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dose:"
+                android:textColor="@android:color/black"
+                android:textSize="24sp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintStart_toStartOf="@id/medicationNameLabel"
+                app:layout_constraintTop_toBottomOf="@id/medicationNameValue" />
+
+            <TextView
+                android:id="@+id/doseValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="Medication dose"
+                android:textColor="@android:color/black"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="@id/doseLabel"
+                app:layout_constraintTop_toBottomOf="@id/doseLabel" />
+
+            <TextView
+                android:id="@+id/amountLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Amount:"
+                android:textColor="@android:color/black"
+                android:textSize="24sp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintStart_toStartOf="@id/medicationNameLabel"
+                app:layout_constraintTop_toBottomOf="@id/doseValue" />
+
+            <TextView
+                android:id="@+id/amountValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="Remaining amount"
+                android:textColor="@android:color/black"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="@id/amountLabel"
+                app:layout_constraintTop_toBottomOf="@id/amountLabel" />
+
+
+            <TextView
+                android:id="@+id/startDateLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Date Started:"
+                android:textColor="@android:color/black"
+                android:textSize="24sp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintStart_toStartOf="@id/medicationNameLabel"
+                app:layout_constraintTop_toBottomOf="@id/amountValue" />
+
+            <EditText
+                android:id="@+id/startDateInput"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="MM/DD/YYYY"
+                android:inputType="date"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="@id/startDateLabel"
+                app:layout_constraintTop_toBottomOf="@id/startDateLabel" />
+
+
+            <TextView
+                android:id="@+id/pharmacyLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pharmacy:"
+                android:textColor="@android:color/black"
+                android:textSize="24sp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintStart_toStartOf="@id/medicationNameLabel"
+                app:layout_constraintTop_toBottomOf="@id/startDateInput" />
+
+            <TextView
+                android:id="@+id/pharmacyLink"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="Pharmacy link"
+                android:textColor="@color/med_blue"
+                android:textSize="18sp"
+                android:layout_marginEnd="24dp"
+                app:layout_constraintStart_toStartOf="@id/pharmacyLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/pharmacyLabel" />
+
+
+            <Button
+                android:id="@+id/notesButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:backgroundTint="@color/med_blue"
+                android:text="Notes"
+                android:textColor="@color/med_white"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="@id/medicationNameLabel"
+                app:layout_constraintTop_toBottomOf="@id/pharmacyLink" />
+
+            <Button
+                android:id="@+id/refillButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:backgroundTint="@color/med_blue"
+                android:text="Refill"
+                android:textColor="@color/med_white"
+                android:textSize="16sp"
+                app:layout_constraintStart_toEndOf="@id/notesButton"
+                app:layout_constraintTop_toTopOf="@id/notesButton" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="24dp"
+                app:layout_constraintTop_toBottomOf="@id/notesButton"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
+
