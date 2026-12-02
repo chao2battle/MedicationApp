@@ -81,6 +81,11 @@ public class MedicationAdapter extends RecyclerView.Adapter<MedicationAdapter.Me
                             "Edit - coming soon",
                             Toast.LENGTH_SHORT).show();*/
                     Intent intent = new Intent(context, EditMedicationActivity.class);
+                    intent.putExtra("name", medication.medicationName);
+                    intent.putExtra("dose", medication.medicationDose);
+                    intent.putExtra("amount", medication.medicationAmount);
+                    intent.putExtra("unit", medication.medicationUnit);
+                    intent.putExtra("refill", medication.refillNotificationDays);
                     context.startActivity(intent);
                 }
                 else if (item.getTitle().equals("Delete"))

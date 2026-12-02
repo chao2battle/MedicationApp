@@ -30,6 +30,13 @@ public class EditMedicationActivity extends AppCompatActivity
         medicationAmountInput = findViewById(R.id.medicationAmountInput);
         refillNotificationInput = findViewById(R.id.refillNotificationInput);
 
+        Bundle b = getIntent().getExtras();
+        medicationNameInput.setText(b.getString("name"));
+        medicationDoseInput.setText(b.getInt("dose")+"");
+        medicationUnitInput.setText(b.getString("unit"));
+        medicationAmountInput.setText(b.getInt("amount")+"");
+        refillNotificationInput.setText(b.getInt("refill")+"");
+
         // Back button
         findViewById(R.id.backButton).setOnClickListener(v -> finish());
 
