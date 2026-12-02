@@ -10,8 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.medicationapp.database.Medication;
 
-import org.w3c.dom.Text;
-
 import java.util.List;
 
 public class CurrentAdapter extends RecyclerView.Adapter<CurrentAdapter.ViewHolder> {
@@ -32,11 +30,16 @@ public class CurrentAdapter extends RecyclerView.Adapter<CurrentAdapter.ViewHold
         TextView dose = holder.dose;
         TextView amount = holder.amount;
         String medName = thisMed.medicationName;
-        String medDose = thisMed.medicationDose + " " + thisMed.medicationUnit;
-        String medAmount = thisMed.medicationAmount + " " + thisMed.medicationUnit;
+        String medDose = "Dose: " + thisMed.medicationDose + " " + thisMed.medicationUnit;
+        String medAmount = "Amount: " + thisMed.medicationAmount + " " + thisMed.medicationUnit;
         name.setText(medName);
         dose.setText(medDose);
         amount.setText(medAmount);
+    }
+
+    public void updateList(List<Medication> newList) {
+        currentMeds = newList;
+        notifyDataSetChanged();
     }
 
     @Override

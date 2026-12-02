@@ -10,6 +10,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 /** Screen 2: list of past medications (UI only, no real data yet). */
 public class PastMedicationFragment extends Fragment {
@@ -18,7 +20,14 @@ public class PastMedicationFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_past_medication, container, false);
+        View view = inflater.inflate(R.layout.fragment_past_medication, container, false);
+
+        RecyclerView pastMeds = view.findViewById(R.id.PastRecyclerView);
+        pastMeds.setLayoutManager(new LinearLayoutManager(getContext()));
+        PastAdapter pAdapter = new PastAdapter(MainActivity.past);
+        pastMeds.setAdapter(pAdapter);
+
+        return view;
     }
 
     @Override

@@ -18,7 +18,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/medDose"
+        android:id="@+id/medStart"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
@@ -28,24 +28,15 @@
         app:layout_constraintTop_toBottomOf="@+id/medName" />
 
     <TextView
-        android:id="@+id/medAmount"
+        android:id="@+id/medEnded"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp"
         android:text="Date Ended:"
         android:textSize="24sp"
-        app:layout_constraintStart_toStartOf="@+id/medDose"
-        app:layout_constraintTop_toBottomOf="@+id/medDose" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/medStart"
+        app:layout_constraintTop_toBottomOf="@+id/medStart" />
 
-    <ImageButton
-        android:id="@+id/imageButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        app:layout_constraintBottom_toBottomOf="@+id/medName"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.8"
-        app:layout_constraintStart_toEndOf="@+id/medName"
-        app:layout_constraintTop_toTopOf="@+id/medName"
-        app:srcCompat="@drawable/ic_more_vert_blue" />
 </androidx.constraintlayout.widget.ConstraintLayout>

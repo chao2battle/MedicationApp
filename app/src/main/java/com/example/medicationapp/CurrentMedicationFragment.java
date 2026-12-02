@@ -43,7 +43,7 @@ public class CurrentMedicationFragment extends Fragment {
                 temp.medicationUnit = "mg";
                 MainActivity.medDB.medicationDao().insertMedication(temp);
                 MainActivity.current = MainActivity.medDB.medicationDao().getAllMedications();
-                cAdapter.notifyDataSetChanged();
+                cAdapter.updateList(MainActivity.current);
             }
         });
 
@@ -71,4 +71,5 @@ public class CurrentMedicationFragment extends Fragment {
         });
         menu.show();
     }
+
 }
